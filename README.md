@@ -3,7 +3,6 @@
 A Spring Boot microservice for managing expenses.
 
 ## Tech Stack
-
 - **Language**: Java 17+
 - **Framework**: Spring Boot 3.x
 - **Build Tool**: Maven
