@@ -1,56 +1,37 @@
 package za.co.kmc.expensetracker.service;
 
+import za.co.kmc.expensetracker.entity.ExpenseEntry;
+import za.co.kmc.expensetracker.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import za.co.kmc.expensetracker.entity.*;
-import za.co.kmc.expensetracker.repository.*;
-
 import java.util.List;
 
 @Service
+@Transactional
 public class ExpenseService {
 
-    private final ExpenseEntryRepository expenseRepository;
-    private final ExpensePeriodRepository periodRepository;
-    private final ExpenseCategoryRepository categoryRepository;
+    private final ExpenseRepository repository;
 
-    public ExpenseService(
-            ExpenseEntryRepository expenseRepository,
-            ExpensePeriodRepository periodRepository,
-            ExpenseCategoryRepository categoryRepository) {
-
-        this.expenseRepository = expenseRepository;
-        this.periodRepository = periodRepository;
-        this.categoryRepository = categoryRepository;
+    public ExpenseService(ExpenseRepository repository) {
+        this.repository = repository;
     }
 
-    public List<ExpenseEntry> getExpenses(Long periodId) {
-        return expenseRepository.findByPeriodId(periodId);
+    @Transactional(readOnly = true)
+    public List<ExpenseEntry> findByPeriod(Long periodId) {
+        return repository.findByPeriodId(periodId);
     }
 
-    @Transactional
-    public ExpenseEntry saveExpense(
-            ExpenseEntry expense,
-            Long periodId,
-            Long categoryId) {
+    public ExpenseEntry save(ExpenseEntry expense) {
+        if (expense.getAmount() == null ||
+                expense.getAmount().signum() <= 0) {
+            throw new IllegalArgumentException(
+                    "Amount must be greater than zero");
+        }
 
-        ExpensePeriod period = periodRepository.findById(periodId)
-                .orElseThrow(() ->
-                        new RuntimeException("Period not found"));
-
-        ExpenseCategory category = categoryRepository.findById(categoryId)
-                .orElseThrow(() ->
-                        new RuntimeException("Category not found"));
-
-        expense.setPeriod(period);
-        expense.setCategory(category);
-
-        return expenseRepository.save(expense);
+        return repository.save(expense);
     }
 
-    @Transactional
-    public void deleteExpense(Long id) {
-        expenseRepository.deleteById(id);
+    public void delete(Long id) {
+        repository.deleteById(id);
     }
 }
