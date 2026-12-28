@@ -1,9 +1,14 @@
 package kmc.expenseservice.ExpenseCategory;
 
+import jakarta.persistence.*;
+
 import java.time.OffsetDateTime;
 
+@Entity
+@Table(name="booking.expense_categories")
 public class Expense {
-
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
         private String name;
         private String description;
@@ -11,7 +16,10 @@ public class Expense {
         private OffsetDateTime inserted_at;
         private OffsetDateTime updated_at;
 
-        public Expense(Long id, String name, String description, int sort_order, OffsetDateTime inserted_at, OffsetDateTime updated_at) {
+    public Expense() {
+    }
+
+    public Expense(Long id, String name, String description, int sort_order, OffsetDateTime inserted_at, OffsetDateTime updated_at) {
             this.id = id;
             this.name = name;
             this.description = description;
