@@ -14,7 +14,6 @@ private ExpenseCategoryService ExpenseCategoryService;
     public ExpenseCategoryController(ExpenseCategoryService expenseCategoryService) {
         ExpenseCategoryService = expenseCategoryService;
     }
-
     @GetMapping("/myCategory")
 public ResponseEntity<List<Expense>> findAll(){
     return ResponseEntity.ok( ExpenseCategoryService .findAll());
