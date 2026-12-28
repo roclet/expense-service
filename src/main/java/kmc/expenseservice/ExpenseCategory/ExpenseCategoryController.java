@@ -47,5 +47,3 @@ public ResponseEntity<String> updateExpense(@PathVariable long id , @RequestBody
     return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 }
 }
-
-
